@@ -18,17 +18,12 @@ private ActivityMainBinding binding;
 
         // Example of a call to a native method
         TextView tv = binding.sampleText;
-        tv.setText(stringFromJNI());
+        //tv.setText(stringFromJNI());
     }
 
     /**
      * A native method that is implemented by the 'jnidemo' native library,
      * which is packaged with this application.
      */
-    public native String stringFromJNI();
 
-    // Used to load the 'jnidemo' library on application startup.
-    static {
-        System.loadLibrary("jnidemo");
-    }
 }
