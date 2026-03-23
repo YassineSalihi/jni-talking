@@ -7,23 +7,47 @@ import com.example.jnidemo.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 
+    public native String helloFromJNI();
+    public native int factorial(int n);
+    public native String reverseString(String s);
+    public native int sumArray(int[] values);
+
+    static {
+        System.loadLibrary("jnidemo");
+    }
+
 private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-     binding = ActivityMainBinding.inflate(getLayoutInflater());
-     setContentView(binding.getRoot());
+        TextView tvHello = findViewById(R.id.tvHello);
+        TextView tvFact = findViewById(R.id.tvFact);
+        TextView tvReverse = findViewById(R.id.tvReverse);
+        TextView tvArray = findViewById(R.id.tvArray);
 
-        // Example of a call to a native method
-        TextView tv = binding.sampleText;
-        //tv.setText(stringFromJNI());
+        tvHello.setText(helloFromJNI());
+
+        int fact10 = factorial(10);
+        if (fact10 >= 0) {
+            tvFact.setText("Factoriel de 10 = " + fact10);
+        } else {
+            tvFact.setText("Erreur factoriel, code = " + fact10);
+        }
+
+        String reversed = reverseString("JNI is powerful!");
+        tvReverse.setText("Texte inverse : " + reversed);
+
+        int[] numbers = {10, 20, 30, 40, 50};
+        int sum = sumArray(numbers);
+        tvArray.setText("Somme du tableau = " + sum);
     }
+}
 
     /**
      * A native method that is implemented by the 'jnidemo' native library,
      * which is packaged with this application.
      */
 
-}
