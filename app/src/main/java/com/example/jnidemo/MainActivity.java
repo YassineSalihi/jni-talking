@@ -30,17 +30,17 @@ private ActivityMainBinding binding;
 
         tvHello.setText(helloFromJNI());
 
-        int fact10 = factorial(10);
+        int fact10 = factorial(20);
         if (fact10 >= 0) {
             tvFact.setText("Factoriel de 10 = " + fact10);
         } else {
             tvFact.setText("Erreur factoriel, code = " + fact10);
         }
 
-        String reversed = reverseString("JNI is powerful!");
+        String reversed = reverseString("");
         tvReverse.setText("Texte inverse : " + reversed);
 
-        int[] numbers = {10, 20, 30, 40, 50};
+        int[] numbers = {};
         int sum = sumArray(numbers);
         tvArray.setText("Somme du tableau = " + sum);
     }
